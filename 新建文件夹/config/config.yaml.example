@@ -1,0 +1,94 @@
+# Pendle YT Bot 配置文件
+
+# 网络配置
+network:
+  name: "ethereum"  # ethereum, arbitrum, optimism, base, etc.
+  rpc_url: "https://eth.llamarpc.com"  # RPC节点URL
+  chain_id: 1  # 链ID
+
+# Pendle协议配置
+pendle:
+  router_address: "0x00000000005BBB0EF59571E58418F9a4357b68A0"  # Pendle Router地址（需要根据网络更新）
+  router_abi_path: "abis/pendle_router.json"
+  
+# 钱包配置
+wallet:
+  master_private_key: ""  # 主钱包私钥（留空，使用环境变量或加密文件）
+  wallet_count: 24  # 子钱包数量
+  derivation_path: "m/44'/60'/0'/0/{index}"  # 子钱包派生路径
+
+# 资产配置
+assets:
+  # 要购买的YT代币配置
+  yt_token_address: ""  # YT代币合约地址
+  underlying_token_address: ""  # 底层资产地址（用于购买YT）
+  min_purchase_amount: "0.001"  # 最小购买金额（以底层资产计）
+  max_purchase_amount: "0.01"  # 最大购买金额（以底层资产计）
+
+# 分发配置
+distribution:
+  initial_underlying_amount: "0.1"  # 每个子钱包初始分发的底层资产数量
+  initial_gas_amount: "0.01"  # 每个子钱包初始分发的ETH数量（gas费）
+  gas_limit: 300000  # Gas限制
+
+# 购买策略
+purchase_strategy:
+  # 24小时内购买时间点（UTC时间，24小时制）
+  purchase_times:
+    - "00:00"
+    - "01:00"
+    - "02:00"
+    - "03:00"
+    - "04:00"
+    - "05:00"
+    - "06:00"
+    - "07:00"
+    - "08:00"
+    - "09:00"
+    - "10:00"
+    - "11:00"
+    - "12:00"
+    - "13:00"
+    - "14:00"
+    - "15:00"
+    - "16:00"
+    - "17:00"
+    - "18:00"
+    - "19:00"
+    - "20:00"
+    - "21:00"
+    - "22:00"
+    - "23:00"
+  
+  # 每个时间点的钱包分配（如果为null，则平均分配）
+  wallets_per_time: null  # null表示平均分配，或指定每个时间点的钱包数量列表
+
+# 项目配置
+projects:
+  - name: "project1"
+    yt_address: ""  # YT代币地址
+    market_address: ""  # Pendle市场地址（用于购买YT，必需）
+    snapshot_type: "daily"  # daily 或 weekly
+    snapshot_time: "00:00"  # 快照时间（UTC）
+    point_contract_address: ""  # 积分合约地址（如果有）
+    point_abi_path: "abis/point_contract.json"
+
+# 积分检测配置
+point_detection:
+  check_interval: 3600  # 检查间隔（秒）
+  enable_real_time_monitoring: true  # 是否启用实时监控
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file_path: "logs/bot.log"
+  max_file_size_mb: 10
+  backup_count: 5
+
+# 数据存储
+data:
+  base_path: "data"
+  wallet_file: "wallets.json"  # 钱包信息文件（加密）
+  transaction_history: "transactions.csv"
+  point_history: "points.csv"
+
